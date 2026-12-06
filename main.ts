@@ -369,11 +369,11 @@ function makeSolver() {
       // separate calls). Truncating the level-12 enumeration still leaves the
       // states collected so far, which the phase-2 attempts then use — the
       // pool degrades gracefully instead of blowing the 60 s wall.
-      // Default 3,000,000: on the practice set this keeps a full run at
-      // ~19 s (the kit recommends ~20 s, a third of the wall) for 706,600
-      // points; raising it to 5,000,000 costs ~29 s and gains ~9,700 points
-      // (two cubes improve by one move each). The 3M default is the safe one.
-      p1LevelMax: opts.p1LevelMax ?? 3000000, levelStart: 0,
+      // Default 5,000,000 (R's call, 2026-12-06 20:46): on the practice set
+      // this scores 716,323 in ~29 s; the 3,000,000 default scores 706,600
+      // in ~19 s (the kit recommends ~20 s, a third of the wall). The 5M
+      // cap buys ~9,700 points (two cubes improve by one move each).
+      p1LevelMax: opts.p1LevelMax ?? 5000000, levelStart: 0,
     };
     const path = [];
     const sols = [];
